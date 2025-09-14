@@ -1,0 +1,61 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+  <title>Password Validation</title> 
+  <style> 
+    body { 
+      font-family: Arial, sans-serif; 
+    } 
+    input { 
+      padding: 8px; 
+      margin: 5px 0; 
+      width: 250px; 
+    } 
+    button { 
+      padding: 8px 15px; 
+      margin-top: 10px; 
+    } 
+    #message { 
+      margin-top: 10px; 
+      font-weight: bold; 
+    } 
+    .valid { 
+      color: green; 
+    } 
+    .invalid { 
+      color: red; 
+    } 
+  </style> 
+</head> 
+<body> 
+  <h2>Password Validation using Regular Expressions</h2> 
+   
+  <form onsubmit="return validatePassword()"> 
+    <label for="password">Enter Password:</label><br> 
+    <input type="password" id="password" placeholder="Enter password"><br> 
+    <button type="submit">Validate</button> 
+  </form> 
+   
+  <div id="message"></div> 
+   
+  <script> 
+    function validatePassword() { 
+      let password = document.getElementById("password").value; 
+       
+      // Regular Expression:  
+      // At least 8 characters, one uppercase, one number, one special character 
+      let regex = /^(?=.[A-Z])(?=.\d)(?=.[@$!%?&])[A-Za-z\d@$!%*?&]{8,}$/; 
+       
+      if (regex.test(password)) { 
+        document.getElementById("message").innerHTML =  
+          "<span class='valid'>   Password is valid!</span>"; 
+      } else { 
+        document.getElementById("message").innerHTML =  
+          "<span class='invalid'>  Password must be at least 8 characters long, include one uppercase 
+letter, one number, and one special character.</span>"; 
+      } 
+      return false; // Prevent form submission for demo 
+    } 
+  </script> 
+</body> 
+</html>
